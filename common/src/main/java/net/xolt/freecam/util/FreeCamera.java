@@ -18,6 +18,7 @@ import net.minecraft.world.entity.Pose;
 import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.PushReaction;
+import net.xolt.freecam.config.CollisionBehavior;
 import net.xolt.freecam.config.ModConfig;
 import org.jetbrains.annotations.ApiStatus;
 
@@ -233,6 +234,8 @@ public class FreeCamera extends LocalPlayer {
 
     @Override
     public void aiStep() {
+        noPhysics = CollisionBehavior.ignoresAllCollisions();
+
         if (ModConfig.INSTANCE.movement.flightMode.equals(ModConfig.FlightMode.DEFAULT)) {
             getAbilities().setFlyingSpeed(0);
             Motion.doMotion(this, ModConfig.INSTANCE.movement.horizontalSpeed, ModConfig.INSTANCE.movement.verticalSpeed);

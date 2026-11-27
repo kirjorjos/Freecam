@@ -27,9 +27,13 @@ public class CollisionBehavior {
 
     private static Predicate<Block> custom = block -> false;
 
+    public static boolean ignoresAllCollisions() {
+        return ModConfig.INSTANCE.collision.ignoreAll && BuildVariant.getInstance().cheatsPermitted();
+    }
+
     @SuppressWarnings("RedundantIfStatement")
     public static boolean isIgnored(Block block) {
-        if (ModConfig.INSTANCE.collision.ignoreAll && BuildVariant.getInstance().cheatsPermitted()) {
+        if (ignoresAllCollisions()) {
             return true;
         }
 
